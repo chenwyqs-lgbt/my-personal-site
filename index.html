@@ -1,0 +1,1604 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="陈慧凤（Chen Huifeng）个人品牌网站：AI 应用项目管理、AI 产品运营、AI 解决方案与数字化项目实践。"
+    />
+    <title>陈慧凤 | AI Portfolio</title>
+    <style>
+:root {
+  --bg: #0d0d0d;
+  --violet: #8b5cf6;
+  --cyan: #00f2ff;
+  --text: #f5f5f7;
+  --muted: #86868b;
+  --line: rgba(245, 245, 247, 0.12);
+  --glass: rgba(22, 22, 26, 0.56);
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --mx: 50%;
+  --my: 50%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Chakra Petch', 'Avenir Next', 'Noto Sans SC', 'PingFang SC', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(35vw 30vw at var(--mx) var(--my), rgba(139, 92, 246, 0.12), transparent 70%),
+    radial-gradient(40vw 32vw at 85% 20%, rgba(0, 242, 255, 0.08), transparent 72%),
+    linear-gradient(130deg, #090909 0%, #101014 48%, #0c0e13 100%);
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 90%);
+}
+
+body::after {
+  background: linear-gradient(to bottom, transparent, rgba(139, 92, 246, 0.045), transparent);
+  animation: sweep 8s linear infinite;
+}
+
+#app {
+  padding: 24px clamp(12px, 3vw, 32px) 40px;
+}
+
+.site-shell {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+.glass-panel {
+  border: 1px solid var(--line);
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+}
+
+.top-nav {
+  position: sticky;
+  top: 14px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 16px;
+}
+
+.brand {
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  background: rgba(11, 11, 11, 0.72);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: grid;
+  text-align: left;
+  line-height: 1.1;
+}
+
+.brand span {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brand small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.top-nav-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  border: 1px solid rgba(245, 245, 247, 0.2);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 13px;
+  color: var(--text);
+  background: rgba(15, 15, 19, 0.82);
+  cursor: pointer;
+  transition: border-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.nav-btn.is-active,
+.nav-btn:hover {
+  color: #031217;
+  border-color: var(--cyan);
+  background: linear-gradient(110deg, var(--cyan), #58fff0 55%, #99f5ff);
+}
+
+.route-loader {
+  margin-left: auto;
+  width: 110px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(245, 245, 247, 0.14);
+  overflow: hidden;
+}
+
+.route-loader::after {
+  content: '';
+  display: block;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  transform: translateX(-130%);
+}
+
+.route-loader.is-active::after {
+  animation: loader-move 650ms linear infinite;
+}
+
+.route-stage {
+  margin-top: 18px;
+  display: grid;
+  gap: 20px;
+  min-height: calc(100vh - 190px);
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.route-stage.is-leaving {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.route-stage.is-entering {
+  animation: route-in 300ms ease;
+}
+
+.section-block {
+  display: grid;
+  gap: 14px;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 11px;
+}
+
+.section-head h2 {
+  margin: 6px 0 0;
+  font-size: clamp(22px, 4vw, 36px);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.section-head.compact h2 {
+  font-size: clamp(20px, 3vw, 28px);
+}
+
+.hero {
+  border-radius: 24px;
+  padding: clamp(20px, 4vw, 36px);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.hero::before {
+  inset: -10% -5%;
+  background:
+    radial-gradient(35% 45% at var(--mx) var(--my), rgba(139, 92, 246, 0.22), transparent 80%),
+    radial-gradient(35% 45% at calc(var(--mx) + 12%) calc(var(--my) - 18%), rgba(0, 242, 255, 0.16), transparent 78%);
+}
+
+.hero::after {
+  inset: 0;
+  background: linear-gradient(180deg, transparent 10%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.4fr minmax(270px, 0.8fr);
+  gap: 20px;
+}
+
+.hero-kicker {
+  margin: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+}
+
+.hero-title {
+  margin: 12px 0 0;
+  font-size: clamp(30px, 5vw, 54px);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+
+.hero-subtitle {
+  margin: 14px 0 0;
+  color: #d7d7df;
+  font-size: clamp(16px, 2.5vw, 22px);
+  max-width: 40ch;
+  line-height: 1.55;
+}
+
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.glitch::before {
+  color: var(--cyan);
+  transform: translateX(0);
+  animation: glitch-a 2.4s infinite steps(2, end);
+}
+
+.glitch::after {
+  color: var(--violet);
+  transform: translateX(0);
+  animation: glitch-b 2.4s infinite steps(2, end);
+}
+
+.target-tags {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.target-tags span {
+  font-size: 12px;
+  border: 1px solid rgba(0, 242, 255, 0.4);
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: rgba(0, 242, 255, 0.08);
+  color: #b7fcff;
+}
+
+.cta-btn,
+.ghost-btn {
+  margin-top: 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.cta-btn {
+  background: linear-gradient(110deg, var(--violet), #a884ff 55%, #8ef8ff);
+  color: #090909;
+  box-shadow: 0 18px 30px rgba(139, 92, 246, 0.36);
+}
+
+.ghost-btn {
+  background: rgba(10, 10, 14, 0.68);
+  border-color: rgba(245, 245, 247, 0.24);
+  color: var(--text);
+}
+
+.cta-btn:hover,
+.ghost-btn:hover {
+  transform: translateY(-2px);
+}
+
+.hero-side {
+  border-radius: 18px;
+  padding: 16px;
+  align-self: end;
+}
+
+.hero-side p {
+  margin: 0;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 11px;
+}
+
+.hero-side h2 {
+  margin: 8px 0 0;
+  font-size: 21px;
+}
+
+.hero-side ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: #dbdbe2;
+  line-height: 1.6;
+}
+
+.bento-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ai-card {
+  border-radius: 18px;
+  padding: 18px;
+  transition: transform 240ms ease;
+}
+
+.card-tag {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.ai-card h3 {
+  margin: 10px 0 0;
+  font-size: 22px;
+}
+
+.card-skill {
+  margin: 8px 0 0;
+  font-weight: 600;
+  color: #ddd5ff;
+}
+
+.ai-card p {
+  margin: 10px 0 0;
+  color: #d6d6dd;
+  line-height: 1.65;
+}
+
+.stats-block {
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat-card {
+  border: 1px solid rgba(245, 245, 247, 0.14);
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.stat-value {
+  display: inline-block;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(90deg, #e4d4ff, #87fdff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.stat-card p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.track-layout {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+}
+
+.track-list {
+  border-radius: 18px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.track-node {
+  border: 1px solid rgba(245, 245, 247, 0.16);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(8, 8, 10, 0.6);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+  transition: border-color 200ms ease, transform 200ms ease, background 200ms ease;
+}
+
+.track-node span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.track-node strong {
+  font-size: 15px;
+}
+
+.track-node.is-active,
+.track-node:hover {
+  border-color: var(--violet);
+  background: rgba(139, 92, 246, 0.13);
+  transform: translateX(3px);
+}
+
+.track-detail {
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.detail-period {
+  margin: 0;
+  color: var(--cyan);
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.track-detail h3 {
+  margin: 10px 0 0;
+  font-size: 30px;
+}
+
+.track-detail p {
+  margin: 10px 0 0;
+  line-height: 1.7;
+  color: #d5d5de;
+}
+
+.keyword-group {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.keyword-group span {
+  border: 1px solid rgba(0, 242, 255, 0.3);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #b7fcff;
+  background: rgba(0, 242, 255, 0.08);
+}
+
+.project-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-card {
+  border-radius: 18px;
+  padding: 18px;
+  transition: transform 240ms ease;
+}
+
+.project-card h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.project-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: #dbdbe2;
+  line-height: 1.65;
+}
+
+.contact-footer {
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.contact-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.contact-grid p {
+  margin: 0;
+  border: 1px solid rgba(245, 245, 247, 0.12);
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.contact-grid span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.download-box {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.download-track {
+  width: min(360px, 100%);
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(245, 245, 247, 0.12);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.download-track.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.download-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  transition: width 100ms linear;
+}
+
+.project-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.project-modal.is-open {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 2, 6, 0.6);
+}
+
+.modal-panel {
+  position: relative;
+  width: min(760px, calc(100% - 24px));
+  margin: 11vh auto 0;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.modal-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 32px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 245, 247, 0.3);
+  background: rgba(10, 10, 12, 0.72);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.modal-panel h3 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.compare-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.compare-card {
+  border: 1px solid rgba(245, 245, 247, 0.18);
+  border-radius: 12px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.compare-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.wire-lines {
+  margin-top: 10px;
+  width: 100%;
+  height: 10px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0 10px, transparent 10px 16px);
+}
+
+.wire-lines.short {
+  width: 65%;
+}
+
+.compare-copy,
+.modal-copy {
+  margin: 10px 0 0;
+  line-height: 1.68;
+  color: #d6d6de;
+}
+
+.compare-arrow {
+  color: var(--cyan);
+  font-size: 28px;
+}
+
+.compare-badge {
+  margin-top: 12px;
+  display: inline-block;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 242, 255, 0.46);
+  padding: 5px 10px;
+  color: #b6fcff;
+  font-size: 12px;
+}
+
+.modal-metrics {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.modal-metrics div {
+  border: 1px solid rgba(245, 245, 247, 0.18);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.modal-metrics p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.modal-metrics strong {
+  margin-top: 8px;
+  display: inline-block;
+  font-size: 30px;
+  background: linear-gradient(90deg, #f0d7ff, #86fdff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.award-showcase {
+  margin-top: 14px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+.award-showcase p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.award-showcase strong {
+  margin-top: 4px;
+  display: block;
+  font-size: 24px;
+}
+
+.medal {
+  width: 84px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #170600;
+  background: radial-gradient(circle at 35% 30%, #ffd38f 0%, #efb65f 45%, #b6742f 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.25),
+    0 12px 25px rgba(239, 182, 95, 0.3);
+  animation: medal-float 2.4s ease-in-out infinite;
+}
+
+.touch-card:active {
+  transform: scale(0.986);
+}
+
+@keyframes glitch-a {
+  0%,
+  100% {
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+
+  20% {
+    transform: translateX(-3px);
+    clip-path: inset(24% 0 60% 0);
+  }
+
+  40% {
+    transform: translateX(4px);
+    clip-path: inset(56% 0 22% 0);
+  }
+
+  60% {
+    transform: translateX(-1px);
+    clip-path: inset(6% 0 78% 0);
+  }
+}
+
+@keyframes glitch-b {
+  0%,
+  100% {
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+
+  25% {
+    transform: translateX(3px);
+    clip-path: inset(68% 0 10% 0);
+  }
+
+  50% {
+    transform: translateX(-4px);
+    clip-path: inset(10% 0 70% 0);
+  }
+
+  75% {
+    transform: translateX(2px);
+    clip-path: inset(42% 0 35% 0);
+  }
+}
+
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loader-move {
+  from {
+    transform: translateX(-130%);
+  }
+
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes medal-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-grid,
+  .track-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-side {
+    justify-self: stretch;
+  }
+
+  .bento-grid,
+  .project-grid,
+  .stats-grid,
+  .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  #app {
+    padding: 16px 10px 26px;
+  }
+
+  .top-nav {
+    top: 8px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .route-loader {
+    width: 100%;
+    order: 3;
+  }
+
+  .hero,
+  .stats-block,
+  .contact-footer,
+  .track-detail,
+  .project-card,
+  .ai-card {
+    padding: 14px;
+  }
+
+  .bento-grid,
+  .project-grid,
+  .stats-grid,
+  .contact-grid,
+  .modal-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-arrow {
+    text-align: center;
+    transform: rotate(90deg);
+  }
+
+  .modal-panel {
+    margin-top: 8vh;
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+
+const profile = {
+  name: '陈慧凤',
+  enName: 'Chen Huifeng',
+  title: 'AI 时代的业务增长官',
+  subtitle: '5 年品牌营销沉淀，致力于通过 AIGC 驱动业务流程自动化与内容革命。',
+  city: '深圳',
+  phone: '18775411741',
+  email: 'chenhuifeng@163.com',
+  targets: [
+    'AI 应用项目经理',
+    'AI 产品运营',
+    'AI 客户成功',
+    'AI 解决方案',
+    '数字化项目经理',
+    'AIGC 内容/应用运营',
+  ],
+}
+
+const aiCards = [
+  {
+    title: 'LLM 策略',
+    skill: 'Prompt Engineering (GPT/Gemini)',
+    description: '能够快速拆解复杂需求，输出高可执行提示词策略，提升信息整合效率与内容质量。',
+    tag: 'Strategy',
+  },
+  {
+    title: '视觉/多媒体',
+    skill: 'Midjourney / Suno 熟练应用',
+    description: '将创意概念快速转化为视觉与音频原型，缩短内容生产周期，提升营销试错速度。',
+    tag: 'Creative AI',
+  },
+  {
+    title: '自动化探索',
+    skill: '个人工作流部署 (n8n/Docker)',
+    description: '探索可复用自动化链路，减少重复沟通与手工操作，将项目管理流程标准化。',
+    tag: 'Automation',
+  },
+]
+
+const coreTrack = [
+  {
+    period: '2024.04 - 2025.07',
+    role: '灵思远景 · AM',
+    summary: '聚焦“百万级预算把控”与“鸿蒙智行高端化建设”，负责复杂项目统筹交付。',
+    keywords: ['预算控制', '需求变更管理', '高端化传播', '跨团队协同'],
+  },
+  {
+    period: '2023.05 - 2024.04',
+    role: '灵思远景 · SAE',
+    summary: '服务华为终端云业务，保障多业务线并行执行效率，参与年度传播策略与重点活动策划。',
+    keywords: ['多线并行', '流程效率', '云服务 IP 策划', '交付质控'],
+  },
+  {
+    period: '2021.07 - 2023.03',
+    role: '达观经纬 · AE',
+    summary: '主导奔驰数字化直播实战，参与多场品牌活动，沉淀获奖项目执行经验。',
+    keywords: ['直播运营', '跨界营销', '品牌内容共创', '金鼠标银奖'],
+  },
+]
+
+const deepDiveProjects = [
+  {
+    key: 'm8',
+    title: '项目 A｜问界 M8 底盘技术营销专项（百万级）',
+    points: [
+      '点击可查看“技术可视化”对比图（线稿到成片）',
+      '动态需求把控、成本预核算、硬核技术卖点传达',
+    ],
+    cta: '查看技术透视',
+  },
+  {
+    key: 's9',
+    title: '项目 B｜享界 S9 明星车主合作专项',
+    points: ['数据驱动：12.3 亿+ 全网阅读量，8510w+ 传播曝光', '策略点：打破说教，构建真实场景的品牌共鸣'],
+    cta: '查看传播复盘',
+  },
+  {
+    key: 'benz',
+    title: '项目 C｜奔驰“冬日开新”跨界直播',
+    points: ['荣誉勋章：第 13 届金鼠标数字营销大赛 直播营销类银奖', '跨团队协作，保障现场执行与传播节奏稳定'],
+    cta: '查看奖项案例',
+  },
+]
+
+const projectModalData = {
+  m8: {
+    title: '问界 M8｜技术可视化对比',
+    body: `
+      <div class="compare-grid">
+        <div class="compare-card wireframe">
+          <p class="compare-label">线稿阶段</p>
+          <div class="wire-lines"></div>
+          <div class="wire-lines short"></div>
+          <div class="wire-lines"></div>
+        </div>
+        <div class="compare-arrow">→</div>
+        <div class="compare-card final-cut">
+          <p class="compare-label">成片阶段</p>
+          <p class="compare-copy">通过底盘技术拆解 + 场景化叙事，将“舒适驾控”从参数语言转换为可感知价值。</p>
+          <span class="compare-badge">发布会级内容交付</span>
+        </div>
+      </div>
+    `,
+  },
+  s9: {
+    title: '享界 S9｜传播数据复盘',
+    body: `
+      <div class="modal-metrics">
+        <div>
+          <p>全网阅读量</p>
+          <strong>12.3 亿+</strong>
+        </div>
+        <div>
+          <p>传播曝光</p>
+          <strong>8510w+</strong>
+        </div>
+      </div>
+      <p class="modal-copy">以明星真实场景替代说教式广告，围绕用户心智构建“高端车主体验”认知链路，提升内容转发与讨论意愿。</p>
+    `,
+  },
+  benz: {
+    title: '奔驰跨界直播｜奖项案例',
+    body: `
+      <div class="award-showcase">
+        <div class="medal">银奖</div>
+        <div>
+          <p>第 13 届金鼠标数字营销大赛</p>
+          <strong>直播营销类</strong>
+        </div>
+      </div>
+      <p class="modal-copy">通过跨界直播串联冬季用车场景与客户服务价值，沉淀可复用的直播执行机制与应急流程。</p>
+    `,
+  },
+}
+
+const counters = [
+  { value: 5, decimals: 0, suffix: '年+', label: '营销与项目经验' },
+  { value: 20, decimals: 0, suffix: 'w+', label: '累计直播观众' },
+  { value: 12.3, decimals: 1, suffix: '亿', label: '代表项目流量' },
+]
+
+const pageRenderers = {
+  identity: renderIdentityPage,
+  track: renderTrackPage,
+  projects: renderProjectsPage,
+}
+
+let currentRoute = 'identity'
+let routeRendering = false
+let modalEventsBound = false
+
+document.querySelector('#app').innerHTML = `
+  <div class="site-shell">
+    <header class="top-nav glass-panel">
+      <button class="brand" data-route="identity" aria-label="回到首页">
+        <span>${profile.enName}</span>
+        <small>AI Portfolio</small>
+      </button>
+
+      <nav class="top-nav-links" aria-label="主导航">
+        <button class="nav-btn is-active" data-route="identity">Identity</button>
+        <button class="nav-btn" data-route="track">Core Track</button>
+        <button class="nav-btn" data-route="projects">Project Dive</button>
+      </nav>
+
+      <div class="route-loader" aria-hidden="true"></div>
+    </header>
+
+    <main id="route-stage" class="route-stage"></main>
+  </div>
+
+  <div class="project-modal" id="project-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="modal-panel glass-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-close-modal aria-label="关闭">×</button>
+      <h3 id="modal-title"></h3>
+      <div id="modal-body"></div>
+    </article>
+  </div>
+`
+
+bindNavigation()
+bindPointerMesh()
+renderRoute('identity', { skipTransition: true })
+
+function bindNavigation() {
+  document.querySelectorAll('[data-route]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const route = button.dataset.route
+      if (!route) return
+      renderRoute(route)
+    })
+  })
+}
+
+function bindPointerMesh() {
+  document.addEventListener('mousemove', (event) => {
+    const x = `${(event.clientX / window.innerWidth) * 100}%`
+    const y = `${(event.clientY / window.innerHeight) * 100}%`
+    document.documentElement.style.setProperty('--mx', x)
+    document.documentElement.style.setProperty('--my', y)
+  })
+}
+
+function updateNavState(route) {
+  document.querySelectorAll('.nav-btn').forEach((button) => {
+    button.classList.toggle('is-active', button.dataset.route === route)
+  })
+}
+
+async function renderRoute(route, options = {}) {
+  if (!pageRenderers[route] || routeRendering) return
+  if (route === currentRoute && !options.skipTransition) return
+
+  routeRendering = true
+  const stage = document.querySelector('#route-stage')
+  const loader = document.querySelector('.route-loader')
+
+  loader?.classList.add('is-active')
+
+  if (!options.skipTransition) {
+    stage.classList.add('is-leaving')
+    await wait(220)
+  }
+
+  await wait(120)
+
+  stage.innerHTML = pageRenderers[route]()
+  stage.classList.remove('is-leaving')
+  stage.classList.add('is-entering')
+
+  requestAnimationFrame(() => stage.classList.remove('is-entering'))
+
+  currentRoute = route
+  updateNavState(route)
+  bindRouteEffects(route)
+
+  loader?.classList.remove('is-active')
+  routeRendering = false
+}
+
+function bindRouteEffects(route) {
+  initMagneticButtons()
+  initTiltCards()
+  initCounterAnimation()
+
+  if (route === 'identity') {
+    const cta = document.querySelector('[data-cta-route]')
+    cta?.addEventListener('click', () => renderRoute('projects'))
+  }
+
+  if (route === 'track') {
+    initTrackInteraction()
+  }
+
+  if (route === 'projects') {
+    initProjectModal()
+    initResumeDownload()
+  }
+}
+
+function renderIdentityPage() {
+  return `
+    <section class="hero glass-panel">
+      <div class="hero-grid">
+        <div>
+          <p class="hero-kicker">Cyber-Minimalism Portfolio</p>
+          <h1 class="hero-title glitch" data-text="${profile.name} | ${profile.title}">${profile.name} | ${profile.title}</h1>
+          <p class="hero-subtitle">${profile.subtitle}</p>
+
+          <div class="target-tags" aria-label="目标岗位">
+            ${profile.targets.map((item) => `<span>${item}</span>`).join('')}
+          </div>
+
+          <button class="cta-btn magnetic" data-cta-route="projects">
+            探索我的项目
+          </button>
+        </div>
+
+        <aside class="hero-side glass-panel touch-card">
+          <p>定位</p>
+          <h2>业务 + AI 应用落地</h2>
+          <ul>
+            <li>擅长复杂项目统筹、跨团队协作和流程优化</li>
+            <li>覆盖汽车/科技品牌营销场景，能将业务目标转为执行计划</li>
+            <li>持续实践 GPT / Gemini / Midjourney / Suno / n8n 工具链</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <p>Section 2</p>
+        <h2>AI Intelligence</h2>
+      </div>
+
+      <div class="bento-grid">
+        ${aiCards
+          .map(
+            (card) => `
+              <article class="ai-card glass-panel tilt-card touch-card">
+                <span class="card-tag">${card.tag}</span>
+                <h3>${card.title}</h3>
+                <p class="card-skill">${card.skill}</p>
+                <p>${card.description}</p>
+              </article>
+            `,
+          )
+          .join('')}
+      </div>
+    </section>
+
+    <section class="section-block stats-block glass-panel">
+      <div class="section-head compact">
+        <p>关键业绩</p>
+        <h2>Counter Animation</h2>
+      </div>
+      <div class="stats-grid">
+        ${counters
+          .map(
+            (item) => `
+              <article class="stat-card touch-card">
+                <span class="stat-value" data-target="${item.value}" data-decimals="${item.decimals}" data-suffix="${item.suffix}">0</span>
+                <p>${item.label}</p>
+              </article>
+            `,
+          )
+          .join('')}
+      </div>
+    </section>
+  `
+}
+
+function renderTrackPage() {
+  return `
+    <section class="section-block">
+      <div class="section-head">
+        <p>Section 3</p>
+        <h2>Core Track</h2>
+      </div>
+
+      <div class="track-layout">
+        <div class="track-list glass-panel">
+          ${coreTrack
+            .map(
+              (item, index) => `
+                <button class="track-node ${index === 0 ? 'is-active' : ''}" data-track-index="${index}">
+                  <span>${item.period}</span>
+                  <strong>${item.role}</strong>
+                </button>
+              `,
+            )
+            .join('')}
+        </div>
+
+        <article class="track-detail glass-panel" id="track-detail">
+          ${renderTrackDetail(0)}
+        </article>
+      </div>
+    </section>
+  `
+}
+
+function renderTrackDetail(index) {
+  const selected = coreTrack[index]
+  if (!selected) return ''
+
+  return `
+    <p class="detail-period">${selected.period}</p>
+    <h3>${selected.role}</h3>
+    <p>${selected.summary}</p>
+    <div class="keyword-group">
+      ${selected.keywords.map((keyword) => `<span>${keyword}</span>`).join('')}
+    </div>
+  `
+}
+
+function renderProjectsPage() {
+  return `
+    <section class="section-block">
+      <div class="section-head">
+        <p>Section 4</p>
+        <h2>Project Deep Dive</h2>
+      </div>
+
+      <div class="project-grid">
+        ${deepDiveProjects
+          .map(
+            (project) => `
+              <article class="project-card glass-panel tilt-card touch-card">
+                <h3>${project.title}</h3>
+                <ul>
+                  ${project.points.map((point) => `<li>${point}</li>`).join('')}
+                </ul>
+                <button class="ghost-btn magnetic" data-open-project="${project.key}">${project.cta}</button>
+              </article>
+            `,
+          )
+          .join('')}
+      </div>
+    </section>
+
+    <section class="section-block glass-panel contact-footer">
+      <div class="section-head compact">
+        <p>Footer</p>
+        <h2>联系我</h2>
+      </div>
+
+      <div class="contact-grid">
+        <p><span>现居城市</span>${profile.city}</p>
+        <p><span>联系电话</span>${profile.phone}</p>
+        <p><span>邮箱</span>${profile.email}</p>
+      </div>
+
+      <div class="download-box">
+        <button id="resume-download" class="cta-btn magnetic">一键获取 PDF 简历</button>
+        <div class="download-track" aria-hidden="true">
+          <span id="download-progress"></span>
+        </div>
+      </div>
+    </section>
+  `
+}
+
+function initTrackInteraction() {
+  const detail = document.querySelector('#track-detail')
+  const buttons = Array.from(document.querySelectorAll('.track-node'))
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const index = Number(button.dataset.trackIndex)
+      buttons.forEach((node) => node.classList.remove('is-active'))
+      button.classList.add('is-active')
+      if (detail) detail.innerHTML = renderTrackDetail(index)
+    })
+  })
+}
+
+function initProjectModal() {
+  const modal = document.querySelector('#project-modal')
+  const modalTitle = document.querySelector('#modal-title')
+  const modalBody = document.querySelector('#modal-body')
+
+  document.querySelectorAll('[data-open-project]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.openProject
+      const data = key ? projectModalData[key] : null
+      if (!data || !modal || !modalTitle || !modalBody) return
+
+      modalTitle.textContent = data.title
+      modalBody.innerHTML = data.body
+      modal.classList.add('is-open')
+      modal.setAttribute('aria-hidden', 'false')
+    })
+  })
+
+  const closeModal = () => {
+    if (!modal) return
+    modal.classList.remove('is-open')
+    modal.setAttribute('aria-hidden', 'true')
+  }
+
+  if (!modalEventsBound) {
+    const closeTriggers = document.querySelectorAll('[data-close-modal]')
+    closeTriggers.forEach((trigger) => trigger.addEventListener('click', closeModal))
+
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeModal()
+    })
+
+    modalEventsBound = true
+  }
+}
+
+function initResumeDownload() {
+  const button = document.querySelector('#resume-download')
+  const progressBar = document.querySelector('#download-progress')
+  const track = document.querySelector('.download-track')
+
+  if (!button || !progressBar || !track) return
+
+  button.addEventListener('click', () => {
+    if (button.dataset.loading === 'true') return
+
+    button.dataset.loading = 'true'
+    button.textContent = '正在生成 PDF...'
+    track.classList.add('is-visible')
+    progressBar.style.width = '0%'
+
+    let progress = 0
+    const timer = window.setInterval(() => {
+      progress += Math.random() * 18 + 6
+      if (progress >= 100) progress = 100
+      progressBar.style.width = `${progress}%`
+
+      if (progress === 100) {
+        window.clearInterval(timer)
+        triggerResumeDownload()
+        button.textContent = '下载完成'
+
+        window.setTimeout(() => {
+          button.dataset.loading = 'false'
+          button.textContent = '一键获取 PDF 简历'
+          track.classList.remove('is-visible')
+          progressBar.style.width = '0%'
+        }, 1200)
+      }
+    }, 100)
+  })
+}
+
+function triggerResumeDownload() {
+  const file = buildResumePdfBlob()
+  const url = URL.createObjectURL(file)
+  const link = document.createElement('a')
+
+  link.href = url
+  link.download = 'Chen-Huifeng-Resume.pdf'
+  document.body.append(link)
+  link.click()
+  link.remove()
+
+  window.setTimeout(() => URL.revokeObjectURL(url), 500)
+}
+
+function buildResumePdfBlob() {
+  const lines = [
+    'Chen Huifeng Resume',
+    'Target Roles: AI PM / AI Product Ops / AI Solution',
+    'Experience: 5+ years in integrated marketing project delivery',
+    'Highlight: 12.3B+ reading volume, 85.1M+ exposure',
+    'Location: Shenzhen',
+    'Phone: 18775411741',
+    'Email: chenhuifeng@163.com',
+  ]
+
+  const stream = buildPdfTextStream(lines)
+  const objects = [
+    null,
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>',
+    `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+  ]
+
+  let pdf = '%PDF-1.4\n'
+  const offsets = [0]
+
+  for (let i = 1; i < objects.length; i += 1) {
+    offsets[i] = pdf.length
+    pdf += `${i} 0 obj\n${objects[i]}\nendobj\n`
+  }
+
+  const xrefPosition = pdf.length
+  pdf += `xref\n0 ${objects.length}\n`
+  pdf += '0000000000 65535 f \n'
+
+  for (let i = 1; i < objects.length; i += 1) {
+    pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`
+  }
+
+  pdf += `trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xrefPosition}\n%%EOF`
+
+  return new Blob([pdf], { type: 'application/pdf' })
+}
+
+function buildPdfTextStream(lines) {
+  const safeLines = lines.map(escapePdfText)
+  const commands = ['BT', '/F1 16 Tf', '72 760 Td']
+
+  safeLines.forEach((line, index) => {
+    if (index > 0) commands.push('0 -24 Td')
+    commands.push(`(${line}) Tj`)
+  })
+
+  commands.push('ET')
+  return `${commands.join('\n')}\n`
+}
+
+function escapePdfText(text) {
+  return text.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)')
+}
+
+function initMagneticButtons() {
+  const buttons = document.querySelectorAll('.magnetic')
+
+  buttons.forEach((button) => {
+    button.addEventListener('mousemove', (event) => {
+      const rect = button.getBoundingClientRect()
+      const x = event.clientX - rect.left - rect.width / 2
+      const y = event.clientY - rect.top - rect.height / 2
+      button.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`
+    })
+
+    button.addEventListener('mouseleave', () => {
+      button.style.transform = 'translate(0, 0)'
+    })
+  })
+}
+
+function initTiltCards() {
+  if (!window.matchMedia('(hover: hover)').matches) return
+
+  document.querySelectorAll('.tilt-card').forEach((card) => {
+    card.addEventListener('mousemove', (event) => {
+      const rect = card.getBoundingClientRect()
+      const offsetX = (event.clientX - rect.left) / rect.width
+      const offsetY = (event.clientY - rect.top) / rect.height
+      const rotateX = (0.5 - offsetY) * 8
+      const rotateY = (offsetX - 0.5) * 10
+
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`
+    })
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)'
+    })
+  })
+}
+
+function initCounterAnimation() {
+  const countersInView = document.querySelectorAll('.stat-value[data-target]')
+  if (!countersInView.length) return
+
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+
+        const node = entry.target
+        const target = Number(node.dataset.target || 0)
+        const decimals = Number(node.dataset.decimals || 0)
+        const suffix = node.dataset.suffix || ''
+
+        animateCounter(node, target, decimals, suffix)
+        currentObserver.unobserve(node)
+      })
+    },
+    { threshold: 0.5 },
+  )
+
+  countersInView.forEach((item) => observer.observe(item))
+}
+
+function animateCounter(node, target, decimals, suffix) {
+  const duration = 1400
+  const startTime = performance.now()
+
+  const step = (now) => {
+    const progress = Math.min((now - startTime) / duration, 1)
+    const eased = 1 - (1 - progress) ** 3
+    const current = target * eased
+
+    node.textContent = `${formatCounterValue(current, decimals)}${suffix}`
+
+    if (progress < 1) {
+      requestAnimationFrame(step)
+    }
+  }
+
+  requestAnimationFrame(step)
+}
+
+function formatCounterValue(value, decimals) {
+  if (decimals > 0) return value.toFixed(decimals)
+  if (value >= 1000) return Math.floor(value).toLocaleString('zh-CN')
+  return `${Math.floor(value)}`
+}
+
+function wait(time) {
+  return new Promise((resolve) => window.setTimeout(resolve, time))
+}
+    </script>
+  </body>
+</html>
